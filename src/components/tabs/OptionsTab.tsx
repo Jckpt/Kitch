@@ -5,9 +5,22 @@ import React, { useEffect, useState } from "react"
 import { Storage } from "@plasmohq/storage"
 
 import { sendRuntimeMessage } from "~src/lib/util/helperFunc"
+import {
+  getInterfaceScale,
+  INTERFACE_SCALES,
+  isScalingSupported,
+  saveInterfaceScale
+} from "~src/lib/util/interfaceScale"
 
 import { Button } from "../../components/ui/button"
 import { Label } from "../ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "../ui/select"
 import { Switch } from "../ui/switch"
 import KickMenuTab from "./KickMenuTab"
 
@@ -20,6 +33,7 @@ const OptionsTab = () => {
   const [userTwitchKey, setUserTwitchKey] = useState<string>()
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean>()
   const [isLoading, setIsLoading] = useState(true)
+  const [scale, setScale] = useState(getInterfaceScale)
 
   console.log("notificationsEnabled", notificationsEnabled)
 
@@ -44,6 +58,12 @@ const OptionsTab = () => {
     setNotificationsEnabled(newValue)
   }
 
+  const handleScaleChange = (value: string) => {
+    const newScale = Number(value)
+    setScale(newScale)
+    saveInterfaceScale(newScale)
+  }
+
   const handleTwitchLogout = async () => {
     await storage.remove("userTwitchKey")
     await localStorageInstance.remove("followedLive")
@@ -62,7 +82,7 @@ const OptionsTab = () => {
   }
 
   return (
-    <div className="flex flex-col h-full gap-4 items-center justify-center">
+    <div className="flex flex-col h-full gap-4 items-center justify-center select-none">
       <div className="flex items-center justify-start w-3/4 space-x-2">
         <Switch
           onClick={handleNotificationsToggle}
@@ -71,6 +91,30 @@ const OptionsTab = () => {
         />
         <Label htmlFor="notifications-option">Stream notifications</Label>
       </div>
+      {isScalingSupported && (
+        <div className="flex items-center justify-between w-3/4">
+          <Label htmlFor="interface-scale">Interface size</Label>
+          <Select value={String(scale)} onValueChange={handleScaleChange}>
+            <SelectTrigger
+              id="interface-scale"
+              className="h-6 w-20 border-0 bg-neutral-800 px-2 py-0 text-xs text-white hover:bg-neutral-700">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent
+              align="end"
+              className="border-neutral-700 bg-neutral-800 text-white">
+              {INTERFACE_SCALES.map((option) => (
+                <SelectItem
+                  key={option}
+                  className="py-1 text-xs focus:bg-neutral-700"
+                  value={String(option)}>
+                  {option}%
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
       {userTwitchKey ? (
         <Button
           className="w-3/4 rounded-md border-0  hover:bg-red-700 bg-zinc-800 text-primary"

@@ -7,7 +7,7 @@ import { useDebounce } from "use-debounce"
 import { categoryAtom, searchQueryAtom } from "~src/lib/util"
 
 import { twitchFetcher } from "../lib/util/fetcher"
-import { categoryUrl } from "../lib/util/helperFunc"
+import { categoryUrl, isScrolledToEnd } from "../lib/util/helperFunc"
 import { MappedCategories, MappedStreams } from "./Mapped"
 
 const TwitchCategories = ({ userTwitchKey }) => {
@@ -51,7 +51,7 @@ const TwitchCategories = ({ userTwitchKey }) => {
     }
 
     const handleScroll = () => {
-      if (list && list.scrollTop + list.clientHeight >= list.scrollHeight) {
+      if (list && isScrolledToEnd(list)) {
         // Reached the end of the list, load more data
 
         if (!isLoading) {

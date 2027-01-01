@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react"
 import useSWRInfinite from "swr/infinite"
 
 import { twitchFetcher } from "../lib/util/fetcher"
+import { isScrolledToEnd } from "../lib/util/helperFunc"
 import StreamItem from "./StreamItem"
 
 const TwitchStreams = ({ userTwitchKey }) => {
@@ -43,7 +44,7 @@ const TwitchStreams = ({ userTwitchKey }) => {
     }
 
     const handleScroll = () => {
-      if (list && list.scrollTop + list.clientHeight >= list.scrollHeight) {
+      if (list && isScrolledToEnd(list)) {
         // Reached the end of the list, load more data
 
         if (!isLoading) {

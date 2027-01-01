@@ -38,7 +38,7 @@ const StreamUptime = ({ startedAt }: Props) => {
   }, [startedAt])
 
   return (
-    <div className="absolute bottom-0 right-0 bg-black bg-opacity-60 px-1 rounded-tl rounded-br text-xs text-white">
+    <div className="absolute bottom-0 right-0 select-none bg-black bg-opacity-60 px-1 rounded-tl rounded-br text-xs text-white">
       {uptime}
     </div>
   )

@@ -88,6 +88,13 @@
   }
 }
 
+/* Zooming the whole page would misplace menus and tooltips, because their
+   wrappers are positioned in unscaled pixels. Scale only what is inside. */
+#__plasmo,
+[data-radix-popper-content-wrapper] > * {
+  zoom: var(--interface-scale, 1);
+}
+
 body {
   font-size: 75% !important;
   font-family: Helvetica !important;

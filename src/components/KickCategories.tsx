@@ -5,7 +5,7 @@ import useSWRInfinite from "swr/infinite"
 
 import { categoryAtom } from "~src/lib/util"
 import { kickFetcher } from "~src/lib/util/fetcher"
-import { transformKickData } from "~src/lib/util/helperFunc"
+import { isScrolledToEnd, transformKickData } from "~src/lib/util/helperFunc"
 import { kickApiUrl } from "~src/lib/util/kickApi"
 
 import { MappedCategories, MappedStreams } from "./Mapped"
@@ -52,7 +52,7 @@ const KickCategories = () => {
     }
 
     const handleScroll = () => {
-      if (list && list.scrollTop + list.clientHeight >= list.scrollHeight) {
+      if (list && isScrolledToEnd(list)) {
         // Reached the end of the list, load more data
 
         if (!isLoading) {

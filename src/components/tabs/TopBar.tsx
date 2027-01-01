@@ -12,7 +12,7 @@ const TopBar = ({ twitchLoggedIn }) => {
 
   return (
     <div
-      className="pt-3 pb-3 flex-grow-0 flex-shrink flex justify-evenly items-center bg-zinc-900">
+      className="select-none pt-3 pb-3 flex-grow-0 flex-shrink flex justify-evenly items-center bg-zinc-900">
       <PlatformIcon disabled={!twitchLoggedIn} />
       <Input
         type="text"
