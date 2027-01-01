@@ -86,7 +86,7 @@ const KickMenuTab = () => {
         {kickFollows?.map((followedStreamer) => (
           <div 
             key={followedStreamer}
-            className="flex justify-between items-center bg-neutral-800 p-2 rounded-md hover:bg-neutral-700 transition-colors cursor-pointer group"
+            className="flex justify-between items-center bg-neutral-800 p-2 rounded-md hover:bg-neutral-700 transition-colors cursor-pointer select-none group"
             onClick={() => setKickFollows(kickFollows.filter((f) => f !== followedStreamer))}
           >
             <span className="text-primary">{followedStreamer}</span>

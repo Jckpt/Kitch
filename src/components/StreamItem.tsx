@@ -55,7 +55,7 @@ const StreamItem = ({
       target="_blank"
       rel="noopener noreferrer"
       className="bg-neutral-900 items-center flex justify-start p-2 hover:bg-neutral-800">
-      <div className="h-[54px] w-[96px] flex items-center rounded-sm relative">
+      <div className="h-[54px] w-[96px] flex-shrink-0 flex items-center rounded-sm relative">
         <img
           src={previewImage}
           alt="stream preview"
@@ -66,13 +66,13 @@ const StreamItem = ({
         {!loaded && <Skeleton className={`h-[54px] w-[96px] bg-neutral-700`} />}
         <StreamUptime startedAt={started_at} />
       </div>
-      <div className="flex w-full flex-col pl-1.5">
+      <div className="flex min-w-0 flex-1 flex-col pl-1.5">
         <div className="flex justify-between">
-          <h1 className="text-white text-sm font-bold overflow-ellipsis overflow-hidden w-40">
+          <h1 className="text-white text-sm font-bold overflow-ellipsis overflow-hidden min-w-0 w-40">
             {user_name}
           </h1>
           <div
-            className={cn("flex flex-row items-center", {
+            className={cn("flex flex-shrink-0 flex-row items-center", {
               "text-red-500": variant === "Twitch",
               "text-green-500": variant === "Kick"
             })}>
@@ -81,11 +81,11 @@ const StreamItem = ({
           </div>
         </div>
         <div
-          className="text-gray-300 w-52 overflow-ellipsis overflow-hidden whitespace-nowrap"
+          className="text-gray-300 max-w-[13rem] overflow-ellipsis overflow-hidden whitespace-nowrap"
           title={title}>
           {title === "" ? <span className="italic">No title</span> : title}
         </div>
-        <div className="text-gray-300 w-52 overflow-ellipsis overflow-hidden whitespace-nowrap">
+        <div className="text-gray-300 max-w-[13rem] overflow-ellipsis overflow-hidden whitespace-nowrap">
           {game_name === "" ? (
             <span className="italic">No category</span>
           ) : (

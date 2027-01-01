@@ -123,3 +123,9 @@ export function template(input: string, data) {
     input
   )
 }
+
+// scrollTop is fractional when the interface or the browser is zoomed, so the
+// end of the list may never be reached exactly
+export function isScrolledToEnd(list: HTMLElement) {
+  return list.scrollHeight - list.clientHeight - list.scrollTop < 2
+}

@@ -7,6 +7,7 @@ import { useDebounce } from "use-debounce"
 import { searchQueryAtom } from "~src/lib/util"
 
 import { twitchFetcher } from "../../lib/util/fetcher"
+import { isScrolledToEnd } from "../../lib/util/helperFunc"
 import UserItem from "../UserItem"
 
 const SearchTab = ({ userTwitchKey }) => {
@@ -63,7 +64,7 @@ const SearchTab = ({ userTwitchKey }) => {
     }
 
     const handleScroll = () => {
-      if (list && list.scrollTop + list.clientHeight >= list.scrollHeight) {
+      if (list && isScrolledToEnd(list)) {
         // Reached the end of the list, load more data
 
         if (!isLoading) {
@@ -77,7 +78,8 @@ const SearchTab = ({ userTwitchKey }) => {
     return () => {
       list?.removeEventListener("scroll", handleScroll)
     }
-  }, [scrollToTop, listRef, isLoading, size])
+    // The list appears only after the debounced query is set
+  }, [scrollToTop, listRef, isLoading, size, debouncedSearchQuery])
 
   if (!pageArray) {
     return (
@@ -89,7 +91,7 @@ const SearchTab = ({ userTwitchKey }) => {
 
   if (debouncedSearchQuery === "" || searchQuery === "") {
     return (
-      <div className="flex justify-center items-center text-sm grow h-full">
+      <div className="flex justify-center items-center grow h-full text-gray-400 select-none">
         Search for a channel
       </div>
     )

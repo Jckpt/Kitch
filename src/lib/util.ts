@@ -10,4 +10,6 @@ export const categoryAtom = atom("")
 export const currentTabAtom = atom("followed")
 export const platformAtom = atom("twitch")
 export const searchQueryAtom = atom("")
+export type FollowedSort = "viewers" | "uptime"
+export type SortDirection = "asc" | "desc"
 export const followedLiveFilterAtom = atom<"Kick" | "Twitch" | "All">("All")

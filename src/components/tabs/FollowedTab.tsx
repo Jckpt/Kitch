@@ -5,10 +5,32 @@ import React from "react"
 import { Storage } from "@plasmohq/storage"
 import { useStorage } from "@plasmohq/storage/hook"
 
-import { searchQueryAtom, followedLiveFilterAtom } from "~src/lib/util"
+import {
+  followedLiveFilterAtom,
+  searchQueryAtom,
+  type FollowedSort,
+  type SortDirection
+} from "~src/lib/util"
 
 import type { PlatformStream } from "../../lib/types/twitchTypes"
 import StreamItem from "../StreamItem"
+
+const compareStreams = (
+  a: PlatformStream,
+  b: PlatformStream,
+  sortBy: FollowedSort,
+  direction: SortDirection
+) => {
+  const sign = direction === "asc" ? 1 : -1
+  if (sortBy === "viewers") return sign * (a.viewer_count - b.viewer_count)
+
+  const startA = Date.parse(a.started_at)
+  const startB = Date.parse(b.started_at)
+  // Streams without a valid start date go last in both directions
+  if (!startA || !startB) return Number(!startA) - Number(!startB)
+  // An earlier start means a longer uptime
+  return sign * (startB - startA)
+}
 
 const FollowedTab = () => {
   const [searchQuery] = useAtom(searchQueryAtom)
@@ -17,6 +39,8 @@ const FollowedTab = () => {
     key: "followedLive",
     instance: new Storage({ area: "local" })
   })
+  const [sortBy] = useStorage<FollowedSort>("followedSort", "viewers")
+  const [direction] = useStorage<SortDirection>("followedSortDirection", "desc")
   const [isNewUser] = useStorage<boolean>("isNewUser")
   const [userTwitchKey] = useStorage("userTwitchKey")
   const [kickFollows] = useStorage<string[]>("kickFollows")
@@ -35,6 +59,11 @@ const FollowedTab = () => {
     }
   })
 
+  // filter() returned a new array, so sorting in place is safe
+  filteredStreams?.sort((a: PlatformStream, b: PlatformStream) =>
+    compareStreams(a, b, sortBy, direction)
+  )
+
   if (followedLive?.length === 0) {
     return (
       <div className="flex justify-center items-center h-full">
@@ -48,16 +77,16 @@ const FollowedTab = () => {
   return (
     <>
       {(filteredStreams?.length === 0 || filteredStreams === undefined) && (
-        <div className="flex flex-col justify-center items-center h-full gap-3">
+        <div className="flex flex-col justify-center items-center h-full gap-3 select-none">
           {isNewUserWithNoData ? (
             <>
               <IconSettings className="h-12 w-12 text-gray-400" />
-              <p className="text-white text-center text-gray-400">Complete setup</p>
+              <p className="text-center text-gray-400">Complete setup</p>
             </>
           ) : (
             <>
               <IconGhost3 className="h-12 w-12 text-gray-400" />
-              <p className="text-white text-center text-gray-400">No streams found</p>
+              <p className="text-center text-gray-400">No streams found</p>
             </>
           )}
         </div>
